@@ -37,14 +37,17 @@ class _CodigoDialogState extends State<_CodigoDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      icon: const Icon(Icons.share_outlined, color: AppColors.ciano, size: 40),
-      title: const Text('Código de compartilhamento'),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(15)
+      ),
+      icon: const Icon(Icons.share_outlined, color: AppColors.ciano, size: 25),
+      title: const Text('Código de compartilhamento', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.title, fontSize: 20),),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Para: ${widget.medicamento}',
-            style: const TextStyle(fontFamily: _fonte, color: AppColors.gray),
+            'Tratamento: ${widget.medicamento}',
+            style: const TextStyle(fontFamily: _fonte, color: AppColors.gray, fontSize: 10),
           ),
           const SizedBox(height: 12),
           Container(
@@ -72,8 +75,10 @@ class _CodigoDialogState extends State<_CodigoDialog> {
             child: FilledButton.icon(
               onPressed: _copiar,
               icon: Icon(_copiado ? Icons.check : Icons.copy, size: 18),
-              label: Text(_copiado ? 'Código copiado!' : 'Copiar código'),
-              style: FilledButton.styleFrom(backgroundColor: AppColors.ciano),
+              label: Text(_copiado ? 'Código copiado!' : 'Copiar código', style: TextStyle(fontWeight: FontWeight.w600),),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.ciano, shape: RoundedRectangleBorder(
+                borderRadius: BorderRadiusGeometry.circular(10)
+              )),
             ),
           ),
           const SizedBox(height: 12),
@@ -92,7 +97,7 @@ class _CodigoDialogState extends State<_CodigoDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Concluir'),
+          child: const Text('Concluir', style: TextStyle(fontWeight: FontWeight.w600),),
         ),
       ],
     );

@@ -20,7 +20,7 @@ class TextoLegalScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.cianoClaro,
         foregroundColor: AppColors.darkCiano,
         elevation: 0,
         leading: IconButton(

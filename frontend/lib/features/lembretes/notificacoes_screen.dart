@@ -53,7 +53,7 @@ class _NotificacoesScreenState extends State<NotificacoesScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.cianoClaro,
         foregroundColor: AppColors.darkCiano,
         elevation: 0,
         leading: IconButton(
@@ -161,6 +161,9 @@ class _NotificacoesScreenState extends State<NotificacoesScreen> {
               icon: const Icon(Icons.notifications_active_outlined),
               label: const Text('Enviar notificação de teste'),
               style: OutlinedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(10)
+                ),
                 foregroundColor: AppColors.darkCiano,
                 side: const BorderSide(color: AppColors.ciano),
                 minimumSize: const Size.fromHeight(44),
@@ -176,7 +179,7 @@ class _NotificacoesScreenState extends State<NotificacoesScreen> {
     fontFamily: _fonte,
     color: AppColors.inputText,
     fontSize: 14,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
   );
 
   static const _descricao = TextStyle(

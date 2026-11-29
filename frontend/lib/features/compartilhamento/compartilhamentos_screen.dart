@@ -100,7 +100,17 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
     final confirmou = await showDialog<bool>(
       context: context,
       builder: (contexto) => AlertDialog(
-        title: Text(quem == null ? 'Invalidar o código?' : 'Tirar o acesso?'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(15),
+        ),
+        title: Text(
+          quem == null ? 'Invalidar o código?' : 'Tirar o acesso?',
+          style: TextStyle(
+            fontFamily: _fonte,
+            fontWeight: FontWeight.w700,
+            color: AppColors.title,
+          ),
+        ),
         content: Text(
           quem == null
               ? 'O código de ${item.medicamento} deixa de funcionar.'
@@ -109,12 +119,18 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(contexto).pop(false),
-            child: const Text('Voltar'),
+            child: const Text(
+              'Voltar',
+              style: TextStyle(fontFamily: _fonte, fontWeight: FontWeight.w600),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.of(contexto).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: Text(quem == null ? 'Invalidar' : 'Tirar acesso'),
+            child: Text(
+              quem == null ? 'Invalidar' : 'Tirar acesso',
+              style: TextStyle(fontFamily: _fonte, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),
@@ -132,7 +148,7 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.cianoClaro,
         foregroundColor: AppColors.darkCiano,
         elevation: 0,
         leading: IconButton(
@@ -144,7 +160,7 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
           'Compartilhamentos',
           style: TextStyle(
             fontFamily: _fonte,
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -218,18 +234,38 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
           _Cartao(
             titulo: p.profissional.nome,
             subtitulo: p.profissional.descricao,
-            detalhe: 'quer acompanhar: ${p.medicamento}',
+            detalhe: 'Deseja acompannhar: ${p.medicamento}',
             destaque: true,
             acoes: [
               TextButton(
                 onPressed: _ocupado ? null : () => _decidir(p, aprovar: false),
                 style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                child: const Text('Recusar'),
+                child: const Text(
+                  'Recusar',
+                  style: TextStyle(
+                    fontFamily: _fonte,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
               FilledButton(
                 onPressed: _ocupado ? null : () => _decidir(p, aprovar: true),
-                style: FilledButton.styleFrom(backgroundColor: AppColors.ciano),
-                child: const Text('Aprovar'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.ciano,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(10),
+                  ),
+                  padding: EdgeInsets.all(12),
+                ),
+                child: const Text(
+                  'Aprovar',
+                  style: TextStyle(
+                    fontFamily: _fonte,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ],
           ),
@@ -240,12 +276,24 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
           _Cartao(
             titulo: c.profissional?.nome ?? 'Profissional',
             subtitulo: c.profissional?.descricao ?? '',
-            detalhe: 'acompanha: ${c.medicamento}',
+            detalhe: 'Acompanhando: ${c.medicamento}',
             acoes: [
               TextButton(
                 onPressed: _ocupado ? null : () => _revogar(c),
-                style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                child: const Text('Tirar acesso'),
+                style: TextButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(10),
+                  ),
+                  foregroundColor: AppColors.error,
+                ),
+                child: const Text(
+                  'Tirar acesso',
+                  style: TextStyle(
+                    fontFamily: _fonte,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ],
           ),
@@ -262,8 +310,16 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
             acoes: [
               TextButton(
                 onPressed: _ocupado ? null : () => _revogar(c),
-                style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                child: const Text('Invalidar'),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.error,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(10),
+                  ),
+                ),
+                child: const Text(
+                  'Invalidar',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
+                ),
               ),
             ],
           ),
@@ -315,7 +371,7 @@ class _Cartao extends StatelessWidget {
     const fonte = 'Poppins';
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(14, 12, 8, 4),
+      padding: const EdgeInsets.fromLTRB(14, 12, 4, 4),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
@@ -323,7 +379,11 @@ class _Cartao extends StatelessWidget {
             ? Border.all(color: AppColors.ciano, width: 1.5)
             : null,
         boxShadow: const [
-          BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 2)),
+          BoxShadow(
+            color: Color.fromARGB(116, 39, 184, 182),
+            blurRadius: 8,
+            offset: Offset(0, 2),
+          ),
         ],
       ),
       child: Column(
@@ -334,28 +394,30 @@ class _Cartao extends StatelessWidget {
             style: const TextStyle(
               fontFamily: fonte,
               color: AppColors.darkCiano,
-              fontSize: 14,
+              fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
           ),
-          if (subtitulo.isNotEmpty)
-            Text(
-              subtitulo,
-              style: const TextStyle(
-                fontFamily: fonte,
-                color: AppColors.gray,
-                fontSize: 11,
-              ),
+          if (subtitulo.isNotEmpty) SizedBox(height: 2),
+          Text(
+            subtitulo,
+            style: const TextStyle(
+              fontFamily: fonte,
+              color: AppColors.gray,
+              fontSize: 10,
             ),
-          const SizedBox(height: 4),
+          ),
+          const SizedBox(height: 5),
           Text(
             detalhe,
             style: const TextStyle(
               fontFamily: fonte,
-              color: AppColors.inputText,
-              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.darkCiano,
+              fontSize: 10,
             ),
           ),
+          const SizedBox(height: 5),
           Row(mainAxisAlignment: MainAxisAlignment.end, children: acoes),
         ],
       ),

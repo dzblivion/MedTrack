@@ -92,7 +92,7 @@ class _EditarPerfilScreenState extends State<EditarPerfilScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.cianoClaro,
         foregroundColor: AppColors.darkCiano,
         elevation: 0,
         leading: IconButton(
@@ -170,7 +170,7 @@ class _EditarPerfilScreenState extends State<EditarPerfilScreen> {
               const Divider(color: AppColors.field),
               const SizedBox(height: 8),
               const Text(
-                'Excluir conta',
+                'Deseja excluir sua conta?',
                 style: TextStyle(
                   fontFamily: _fonte,
                   color: AppColors.error,
@@ -192,6 +192,9 @@ class _EditarPerfilScreenState extends State<EditarPerfilScreen> {
               OutlinedButton(
                 onPressed: _salvando ? null : _excluirConta,
                 style: OutlinedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(10)
+                  ),
                   foregroundColor: AppColors.error,
                   side: const BorderSide(color: AppColors.error),
                   minimumSize: const Size.fromHeight(44),

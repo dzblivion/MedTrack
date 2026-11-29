@@ -261,6 +261,9 @@ class _TratamentoDetalheScreenState extends State<TratamentoDetalheScreen> {
             icon: const Icon(Icons.share_outlined),
             label: const Text('Compartilhar com profissional'),
             style: OutlinedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadiusGeometry.circular(10)
+              ),
               foregroundColor: AppColors.darkCiano,
               side: const BorderSide(color: AppColors.ciano),
               minimumSize: const Size.fromHeight(44),
