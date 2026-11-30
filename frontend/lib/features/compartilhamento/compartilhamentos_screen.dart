@@ -234,7 +234,7 @@ class _CompartilhamentosScreenState extends State<CompartilhamentosScreen> {
           _Cartao(
             titulo: p.profissional.nome,
             subtitulo: p.profissional.descricao,
-            detalhe: 'Deseja acompannhar: ${p.medicamento}',
+            detalhe: 'Deseja acompanhar: ${p.medicamento}',
             destaque: true,
             acoes: [
               TextButton(

@@ -49,7 +49,7 @@ void main() {
       expect(compartilhamentos.codigosGerados, [7]);
       expect(find.text('Código de compartilhamento'), findsOneWidget);
       expect(find.text('cod-abc123'), findsOneWidget);
-      expect(find.text('Para: Amoxicilina'), findsOneWidget);
+      expect(find.text('Tratamento: Amoxicilina'), findsOneWidget);
 
       await tocar(tester, 'Copiar código');
       expect(copiado, 'cod-abc123');
@@ -174,7 +174,7 @@ void main() {
         rota: Rotas.compartilhamentos,
       );
 
-      expect(find.text('acompanha: Losartana'), findsOneWidget);
+      expect(find.text('Acompanhando: Losartana'), findsOneWidget);
       await tocar(tester, 'Tirar acesso');
       expect(find.text('Dra. Ana deixa de ver Losartana.'), findsOneWidget);
 
