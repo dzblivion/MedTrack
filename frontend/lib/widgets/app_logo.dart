@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
+import 'package:frontend/theme/app_theme.dart';
 
 /// Marca "MedTrack" em duas cores.
 ///
@@ -22,19 +22,20 @@ class AppLogo extends StatelessWidget {
       children: [
         RichText(
           text: TextSpan(
-            style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
+            style: TextStyle(fontSize: 30, fontFamily: 'Poppins', fontWeight: FontWeight.w800),
             children: [
               TextSpan(text: 'Med', style: TextStyle(color: corMed)),
               TextSpan(text: 'Track', style: TextStyle(color: corTrack)),
             ],
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 1),
         Text(
           'SEU TRATAMENTO, NO SEU RITMO.',
           style: TextStyle(
             color: corTagline,
-            fontSize: 9,
+            fontFamily: 'Poppins',
+            fontSize: 8,
             fontWeight: FontWeight.w600,
             letterSpacing: 1.1,
           ),

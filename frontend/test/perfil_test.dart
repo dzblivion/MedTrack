@@ -46,15 +46,6 @@ void main() {
     expect(find.text('Dados pessoais'), findsOneWidget);
   });
 
-  testWidgets('Editar perfil e Notificações ainda mostram "Em breve"', (
-    tester,
-  ) async {
-    await abrirPerfil(tester);
-
-    await tocar(tester, 'Notificações');
-    expect(find.text('Em breve.'), findsOneWidget);
-  });
-
   testWidgets('Alterar senha usa o código por e-mail e volta ao Perfil', (
     tester,
   ) async {
@@ -65,7 +56,7 @@ void main() {
     expect(find.widgetWithText(TextFormField, 'm@m.com'), findsOneWidget);
 
     await tocar(tester, 'Enviar código');
-    await tester.enterText(find.byType(TextFormField), '123456');
+    await digitarCodigo(tester, '123456');
     await tocar(tester, 'Confirmar código');
     await tester.enterText(find.byType(TextFormField).at(0), 'novaSenha1');
     await tester.enterText(find.byType(TextFormField).at(1), 'novaSenha1');

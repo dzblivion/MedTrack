@@ -13,6 +13,7 @@ import 'auth_validators.dart';
 import 'sessao_controller.dart';
 import 'widgets/auth_layout.dart';
 import 'widgets/auth_link.dart';
+import 'widgets/olho_senha.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -27,6 +28,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _senhaController = TextEditingController();
 
   bool _carregando = false;
+  bool _senhaVisivel = false;
 
   @override
   void dispose() {
@@ -85,9 +87,13 @@ class _LoginScreenState extends State<LoginScreen> {
               label: 'Senha',
               hint: 'Digite sua senha',
               controller: _senhaController,
-              obscureText: true,
+              obscureText: !_senhaVisivel,
               textInputAction: TextInputAction.done,
               validator: AuthValidators.senhaObrigatoria,
+              suffixIcon: OlhoSenha(
+                visivel: _senhaVisivel,
+                onPressed: () => setState(() => _senhaVisivel = !_senhaVisivel),
+              ),
               onFieldSubmitted: (_) => _entrar(),
             ),
             const SizedBox(height: 20),

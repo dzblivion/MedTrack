@@ -31,12 +31,13 @@ class SplashScreen extends StatelessWidget {
                 const Spacer(flex: 3),
                 const AppLogo(claro: true),
                 const Spacer(flex: 4),
-                const Text(
+                Text(
                   'Acompanhe seu tratamento de\nforma simples e organizada.',
-                  textAlign: TextAlign.center,
+                  textAlign: TextAlign.left,
                   style: TextStyle(
                     color: AppColors.darkCiano,
-                    fontSize: 16,
+                    fontFamily: 'Poppins',
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     height: 1.4,
                   ),
@@ -50,17 +51,18 @@ class SplashScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       'Já tem uma conta? ',
-                      style: TextStyle(color: AppColors.gray, fontSize: 12),
+                      style: TextStyle(color: AppColors.gray, fontFamily: 'Poppins', fontSize: 10),
                     ),
                     InkWell(
                       onTap: () => context.go(Rotas.login),
-                      child: const Text(
+                      child: Text(
                         'Entrar',
                         style: TextStyle(
                           color: AppColors.gray,
-                          fontSize: 12,
+                          fontFamily: 'Poppins',
+                          fontSize: 10,
                           fontWeight: FontWeight.w700,
                           decoration: TextDecoration.underline,
                         ),

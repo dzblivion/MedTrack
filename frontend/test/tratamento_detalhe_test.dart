@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/app/rotas.dart';
 import 'package:frontend/core/api/api_client.dart';
 import 'package:frontend/core/formatos.dart';
+import 'package:frontend/features/tratamentos/frequencia.dart';
 import 'package:frontend/features/tratamentos/tratamento.dart';
 
 import 'helpers.dart';
@@ -41,17 +42,44 @@ void main() {
     expect(find.text('500 mg'), findsOneWidget);
     expect(find.text('Oral'), findsOneWidget);
     expect(
-      find.text('${formatarData(t.dataInicio)} a ${formatarData(t.dataFim)}'),
+      find.text('${formatarData(t.dataInicio)} a ${formatarData(t.dataFim!)}'),
       findsOneWidget,
     );
     expect(find.text('dia 3 de 7'), findsOneWidget);
   });
 
-  testWidgets('ativo: pausar troca para Retomar e a lista recarrega ao voltar', (
+  testWidgets('sem dosagem e sem duração: mostra "não informada" e uso contínuo', (
+    tester,
+  ) async {
+    final t = tratamentoExemplo(diasAtras: 4, semDosagem: true, continuo: true);
+    await abrirDetalhe(tester, TratamentoFake([t]));
+
+    expect(find.text('não informada'), findsOneWidget);
+    expect(find.text('não cadastrada'), findsOneWidget);
+    expect(find.text('desde ${formatarData(t.dataInicio)}'), findsOneWidget);
+    expect(find.text('uso contínuo · dia 5'), findsOneWidget);
+  });
+
+  testWidgets('mostra a frequência com os horários', (tester) async {
+    final t = tratamentoExemplo(
+      frequencia: const Frequencia(
+        tipo: TipoFrequencia.intervaloHoras,
+        horarios: ['06:00'],
+        intervaloValor: 8,
+      ),
+    );
+    await abrirDetalhe(tester, TratamentoFake([t]));
+
+    expect(find.text('Frequência'), findsOneWidget);
+    expect(find.text('A cada 8 horas · início às 06:00'), findsOneWidget);
+  });
+
+  testWidgets('ativo: pausar troca para Retomar e a lista já volta atualizada', (
     tester,
   ) async {
     final tratamentos = TratamentoFake([tratamentoExemplo()]);
     await abrirDetalhe(tester, tratamentos);
+    final buscasAntes = tratamentos.buscas;
 
     expect(find.text('Editar'), findsOneWidget);
     expect(find.text('Concluir'), findsOneWidget);
@@ -64,11 +92,12 @@ void main() {
     expect(find.text('Retomar'), findsOneWidget);
     expect(find.text('Pausar'), findsNothing);
 
-    final buscasAntes = tratamentos.buscas;
     await voltar(tester);
 
+    // A lista recarregou uma vez, quando o status mudou.
     expect(find.text('Meus tratamentos:'), findsOneWidget);
     expect(tratamentos.buscas, buscasAntes + 1);
+    expect(find.text('pausado'), findsOneWidget);
   });
 
   testWidgets('cancelar pede confirmação e depois bloqueia a edição', (

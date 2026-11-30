@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../theme/app_theme.dart';
 
 class AppTextField extends StatelessWidget {
@@ -12,8 +11,10 @@ class AppTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final String? Function(String?)? validator;
   final ValueChanged<String>? onFieldSubmitted;
+  final ValueChanged<String>? onChanged;
   final List<TextInputFormatter>? inputFormatters;
   final Iterable<String>? autofillHints;
+  final Widget? suffixIcon;
 
   /// Campo só de toque (ex.: abre um seletor de data em vez do teclado).
   final VoidCallback? onTap;
@@ -28,9 +29,11 @@ class AppTextField extends StatelessWidget {
     this.textInputAction,
     this.validator,
     this.onFieldSubmitted,
+    this.onChanged,
     this.inputFormatters,
     this.autofillHints,
     this.onTap,
+    this.suffixIcon,
   });
 
   @override
@@ -40,13 +43,14 @@ class AppTextField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
+            fontFamily: 'Poppins',
             color: AppColors.inputText,
             fontSize: 12,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 5),
         TextFormField(
           controller: controller,
           obscureText: obscureText,
@@ -54,14 +58,21 @@ class AppTextField extends StatelessWidget {
           textInputAction: textInputAction,
           validator: validator,
           onFieldSubmitted: onFieldSubmitted,
+          onChanged: onChanged,
           inputFormatters: inputFormatters,
           autofillHints: autofillHints,
           readOnly: onTap != null,
           onTap: onTap,
-          style: const TextStyle(color: AppColors.inputText, fontSize: 12),
+          style: TextStyle(color: AppColors.inputText, fontFamily: 'Poppins', fontSize: 10),
           decoration: InputDecoration(
+            suffixIcon: suffixIcon,
+            suffixIconConstraints: const BoxConstraints(
+              minWidth: 30,
+              minHeight: 0,
+            ),
             hintText: hint,
-            hintStyle: const TextStyle(
+            hintStyle: TextStyle(
+              fontFamily: 'Poppins',
               color: AppColors.hintText,
               fontSize: 10,
             ),
@@ -69,24 +80,24 @@ class AppTextField extends StatelessWidget {
             fillColor: AppColors.field,
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
+              horizontal: 5,
               vertical: 8,
             ),
-            errorStyle: const TextStyle(color: AppColors.error, fontSize: 11),
+            errorStyle: TextStyle(color: AppColors.error, fontFamily: 'Poppins', fontSize: 10),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(5),
               borderSide: BorderSide.none,
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(5),
               borderSide: const BorderSide(color: AppColors.error),
             ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(5),
               borderSide: const BorderSide(color: AppColors.error),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(5),
               borderSide: const BorderSide(color: AppColors.ciano),
             ),
           ),

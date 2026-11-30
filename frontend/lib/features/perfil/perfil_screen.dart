@@ -3,15 +3,105 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/rotas.dart';
+import '../../core/api/api_client.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_snackbar.dart';
 import '../../widgets/cabecalho_usuario.dart';
 import '../auth/sessao_controller.dart';
+import 'ajustar_foto_screen.dart';
+import 'escolher_foto.dart';
+import 'foto_perfil_controller.dart';
+
+enum _OpcaoFoto { camera, galeria, remover }
 
 class PerfilScreen extends StatelessWidget {
   const PerfilScreen({super.key});
 
-  void _emBreve(BuildContext context) => AppSnackBar.info(context, 'Em breve.');
+  /// Menu da foto: tirar, escolher da galeria ou remover.
+  Future<void> _trocarFoto(BuildContext context) async {
+    final fotos = context.read<FotoPerfilController>();
+    final escolher = context.read<EscolherFoto>();
+    final ajustar = context.read<AjustarFoto>();
+
+    final opcao = await showModalBottomSheet<_OpcaoFoto>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      showDragHandle: true,
+      builder: (contexto) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(
+                'Tirar foto',
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+              onTap: () => Navigator.of(contexto).pop(_OpcaoFoto.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(
+                'Escolher da galeria',
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+              onTap: () => Navigator.of(contexto).pop(_OpcaoFoto.galeria),
+            ),
+            if (fotos.temFoto)
+              ListTile(
+                leading: const Icon(
+                  Icons.delete_outline,
+                  color: AppColors.error,
+                ),
+                title: Text(
+                  'Remover foto',
+                  style: TextStyle(
+                    color: AppColors.error,
+                    fontFamily: 'Poppins',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                ),
+                onTap: () => Navigator.of(contexto).pop(_OpcaoFoto.remover),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (opcao == null || !context.mounted) return;
+
+    try {
+      if (opcao == _OpcaoFoto.remover) {
+        await fotos.remover();
+        if (context.mounted) AppSnackBar.info(context, 'Foto removida.');
+        return;
+      }
+      final foto = await escolher(camera: opcao == _OpcaoFoto.camera);
+      if (foto == null || !context.mounted) return;
+      // A pessoa encaixa o rosto no círculo; só o recorte é enviado.
+      final recortada = await ajustar(context, foto.bytes);
+      if (recortada == null) return;
+      await fotos.trocar(bytes: recortada, nome: 'foto.png');
+      if (context.mounted) {
+        AppSnackBar.info(context, 'Foto de perfil atualizada!');
+      }
+    } on ApiException catch (e) {
+      // Ex.: "Aguarde antes de trocar a foto novamente." (60 s entre trocas)
+      if (context.mounted) AppSnackBar.erro(context, e.mensagem);
+    } catch (_) {
+      if (context.mounted) {
+        AppSnackBar.erro(context, 'Não foi possível trocar a foto.');
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,32 +119,47 @@ class PerfilScreen extends StatelessWidget {
             CabecalhoUsuario(
               nome: nome,
               subtitulo: email,
+              onTocarAvatar: () => _trocarFoto(context),
               acao: FilledButton(
-                onPressed: () => _emBreve(context),
+                onPressed: () => context.push(Rotas.editarPerfil),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.ciano,
+                  elevation: 6,
+                  shadowColor: Colors.black.withValues(alpha: 0.6),
                   textStyle: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
-                  minimumSize: const Size(0, 32),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                  minimumSize: const Size(0, 36),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  shape: const StadiumBorder(),
+                ),
+                child: const Text(
+                  'Editar perfil',
+                  style: TextStyle(
+                    fontFamily: 'Poppins',
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                child: const Text('Editar perfil'),
               ),
             ),
             const _Titulo('Dados pessoais'),
             _DadoPessoal(icone: Icons.person_outline, texto: nome),
             _DadoPessoal(icone: Icons.alternate_email, texto: email),
             const _Titulo('Configurações'),
-            _ItemConfiguracao(
-              titulo: 'Notificações',
-              descricao: 'Gerencie seus lembretes de medicamentos',
-              onTap: () => _emBreve(context),
-            ),
+            // Só o paciente tem tratamentos para compartilhar e lembrar.
+            if (usuario?.ehProfissional != true) ...[
+              _ItemConfiguracao(
+                titulo: 'Compartilhamentos',
+                descricao: 'Profissionais que acompanham seus tratamentos',
+                onTap: () => context.push(Rotas.compartilhamentos),
+              ),
+              _ItemConfiguracao(
+                titulo: 'Notificações',
+                descricao: 'Gerencie seus lembretes de medicamentos',
+                onTap: () => context.push(Rotas.notificacoes),
+              ),
+            ],
             _ItemConfiguracao(
               titulo: 'Alterar senha',
               descricao: 'Atualize a senha da sua conta',

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../app/rotas.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/botao_cabecalho.dart';
 import '../../widgets/cabecalho_usuario.dart';
 import '../auth/sessao_controller.dart';
 import 'tratamento.dart';
@@ -20,12 +21,9 @@ class TratamentosScreen extends StatefulWidget {
 class _TratamentosScreenState extends State<TratamentosScreen> {
   bool _verFinalizados = false;
 
-  // As telas de cadastro e de detalhe devolvem true quando algo mudou.
-  Future<void> _abrir(String rota) async {
-    final controller = context.read<TratamentosController>();
-    final mudou = await context.push<bool>(rota);
-    if (mudou == true) await controller.carregar();
-  }
+  // Ao salvar ou mudar o status, o cadastro e o detalhe avisam (Mudancas)
+  // e a lista recarrega sozinha.
+  void _abrir(String rota) => context.push<bool>(rota);
 
   @override
   Widget build(BuildContext context) {
@@ -40,12 +38,16 @@ class _TratamentosScreenState extends State<TratamentosScreen> {
           children: [
             CabecalhoUsuario(
               nome: nome,
-              acao: _BotaoNovo(onPressed: () => _abrir(Rotas.novoTratamento)),
+              acao: BotaoCabecalho(
+                texto: 'Novo tratamento',
+                onPressed: () => _abrir(Rotas.novoTratamento),
+              ),
             ),
-            const SizedBox(height: 20),
-            const Text(
+            const SizedBox(height: 25),
+            Text(
               'Meus tratamentos:',
               style: TextStyle(
+                fontFamily: 'Poppins',
                 color: AppColors.title,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -79,8 +81,9 @@ class _TratamentosScreenState extends State<TratamentosScreen> {
       );
     }
 
-    final lista =
-        _verFinalizados ? controller.finalizados : controller.emAndamento;
+    final lista = _verFinalizados
+        ? controller.finalizados
+        : controller.emAndamento;
     final hoje = DateTime.now();
 
     return RefreshIndicator(
@@ -94,7 +97,7 @@ class _TratamentosScreenState extends State<TratamentosScreen> {
                   texto: _verFinalizados
                       ? 'Nenhum tratamento finalizado.'
                       : 'Nenhum tratamento em andamento.\n'
-                          'Toque em "+ Novo tratamento" para cadastrar.',
+                            'Toque em "+ Novo tratamento" para cadastrar.',
                 ),
               ],
             )
@@ -112,29 +115,6 @@ class _TratamentosScreenState extends State<TratamentosScreen> {
                 );
               },
             ),
-    );
-  }
-}
-
-class _BotaoNovo extends StatelessWidget {
-  final VoidCallback onPressed;
-
-  const _BotaoNovo({required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    return FilledButton.icon(
-      onPressed: onPressed,
-      icon: const Icon(Icons.add, size: 16),
-      label: const Text('Novo tratamento'),
-      style: FilledButton.styleFrom(
-        backgroundColor: AppColors.ciano,
-        foregroundColor: Colors.white,
-        textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        minimumSize: const Size(0, 32),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
     );
   }
 }
@@ -158,21 +138,36 @@ class _Abas extends StatelessWidget {
 
   Widget _aba(String texto, {required bool ativa, required bool valor}) {
     return Expanded(
-      child: GestureDetector(
-        onTap: () => onChanged(valor),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 9),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: ativa ? AppColors.ciano : AppColors.cianoClaro,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            texto,
-            style: TextStyle(
-              color: ativa ? Colors.white : AppColors.darkCiano,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+      child: AnimatedScale(
+        scale: ativa ? 1.0 : 0.97,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        child: GestureDetector(
+          onTap: () => onChanged(valor),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            curve: Curves.easeInOut,
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: ativa ? AppColors.ciano : AppColors.cianoClaro,
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.2),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Text(
+              texto,
+              style: TextStyle(
+                color: ativa ? Colors.white : AppColors.darkCiano,
+                fontFamily: 'Poppins',
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   static const Color ciano = Color(0xff27B8B5);
@@ -25,6 +24,18 @@ class AppTheme {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     scaffoldBackgroundColor: AppColors.background,
-    fontFamily: GoogleFonts.poppins().fontFamily,
+    fontFamily: 'Poppins',
+    // Sem isso, o que não tem cor própria (janelas, calendário, relógio,
+    // carregando) usa o roxo padrão do Flutter.
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.ciano,
+      primary: AppColors.darkCiano,
+      error: AppColors.error,
+      surface: AppColors.surface,
+    ),
+    dialogTheme: const DialogThemeData(
+      backgroundColor: AppColors.surface,
+      surfaceTintColor: Colors.transparent,
+    ),
   );
 }

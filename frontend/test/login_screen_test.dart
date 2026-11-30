@@ -16,6 +16,39 @@ void main() {
     expect(find.text('Entrar'), findsOneWidget);
   });
 
+  testWidgets('o campo de senha tem a mesma altura do e-mail', (tester) async {
+    await abrirApp(tester, rota: Rotas.login);
+
+    final campos = find.byType(TextFormField);
+    expect(
+      tester.getSize(campos.at(1)).height,
+      tester.getSize(campos.at(0)).height,
+    );
+  });
+
+  testWidgets('o olho mostra e esconde a senha', (tester) async {
+    await abrirApp(tester, rota: Rotas.login);
+
+    bool senhaEscondida() => tester
+        .widget<EditableText>(
+          find.descendant(
+            of: find.byType(TextFormField).at(1),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .obscureText;
+
+    expect(senhaEscondida(), isTrue);
+
+    await tester.tap(find.byIcon(Icons.visibility_off_outlined));
+    await tester.pumpAndSettle();
+    expect(senhaEscondida(), isFalse);
+
+    await tester.tap(find.byIcon(Icons.visibility_outlined));
+    await tester.pumpAndSettle();
+    expect(senhaEscondida(), isTrue);
+  });
+
   testWidgets('valida campos vazios antes de chamar a API', (tester) async {
     final auth = AuthFake();
     await abrirApp(tester, auth: auth, rota: Rotas.login);
@@ -62,7 +95,7 @@ void main() {
     await tester.enterText(find.byType(TextFormField).at(1), '12345678');
     await tocar(tester, 'Entrar');
 
-    expect(find.text('Olá, Maria!'), findsOneWidget);
+    expect(find.text('Seu tratamento de hoje:'), findsOneWidget);
     expect(storage.salva?.token, 'token-da-maria');
     expect(api.token, 'token-da-maria');
   });

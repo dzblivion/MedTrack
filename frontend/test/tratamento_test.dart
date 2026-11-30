@@ -51,6 +51,22 @@ void main() {
     expect(t.periodoEncerrado(DateTime(2026, 10, 12)), isTrue);
   });
 
+  test('aceita dosagem e duração vazias (uso contínuo)', () {
+    final t = Tratamento.fromJson({
+      ...json,
+      'dosagem_valor': null,
+      'dosagem_unidade': null,
+      'duracao_dias': null,
+    });
+
+    expect(t.dosagem, isNull);
+    expect(t.resumoDosagem, '1 por dose · oral');
+    expect(t.usoContinuo, isTrue);
+    expect(t.dataFim, isNull);
+    expect(t.diaAtual(DateTime(2026, 12, 4)), 61);
+    expect(t.periodoEncerrado(DateTime(2030, 1, 1)), isFalse);
+  });
+
   test('separa os status entre as abas', () {
     expect(StatusTratamento.ativo.emAndamento, isTrue);
     expect(StatusTratamento.pausado.emAndamento, isTrue);
@@ -63,5 +79,15 @@ void main() {
     expect(formatarNumero(0.5), '0,5');
     expect(formatarNumero(2.25), '2,25');
     expect(formatarDiaMes(DateTime(2026, 3, 7)), '07/03');
+  });
+
+  test('descreve quando vai ser a dose', () {
+    final agora = DateTime(2026, 11, 25, 19, 30);
+    expect(descreverQuando(DateTime(2026, 11, 25, 20), agora), 'hoje às 20:00');
+    expect(descreverQuando(DateTime(2026, 11, 26, 0), agora), 'amanhã às 00:00');
+    expect(
+      descreverQuando(DateTime(2026, 11, 28, 8, 5), agora),
+      'sábado, 28/11 às 08:05',
+    );
   });
 }

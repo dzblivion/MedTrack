@@ -27,7 +27,7 @@ class AppButton extends StatelessWidget {
             disabledBackgroundColor: AppColors.ciano,
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
             ),
           ),
           child: carregando
@@ -41,8 +41,9 @@ class AppButton extends StatelessWidget {
                 )
               : Text(
                   texto,
-                  style: const TextStyle(
-                    fontSize: 15,
+                  style: TextStyle(
+                    fontFamily: 'Poppins',
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

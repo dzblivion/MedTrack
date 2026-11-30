@@ -34,13 +34,18 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  google_fonts: ^8.2.1
   http: ^1.6.0
   flutter_secure_storage: ^11.2.0
   provider: ^6.1.5+1
   go_router: ^18.0.2
   flutter_localizations:
     sdk: flutter
+  camera: ^0.12.2
+  image_picker: ^1.2.4
+  file_picker: ^13.3.2
+  flutter_local_notifications: ^23.0.0
+  timezone: ^0.11.2
+  google_mobile_ads: ^9.2.0
 
 dev_dependencies:
   flutter_test:
@@ -52,6 +57,16 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/icon/medtrack.png"
+  web:
+    generate: true
+    image_path: "assets/icon/medtrack.png"
+    background_color: "#F7FAFA"
+    theme_color: "#27B8B5"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -63,6 +78,28 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Thin.ttf
+          weight: 100
+        - asset: assets/fonts/Poppins-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/Poppins-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Poppins-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Poppins-Black.ttf
+          weight: 900
 
   # To add assets to your application, add an assets section, like this:
   # assets:
