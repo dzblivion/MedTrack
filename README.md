@@ -106,14 +106,34 @@ MedTrack/
 ## Como rodar localmente
 
 ### Backend (API, scheduler e banco)
-Pré-requisito: Docker Desktop.
+Pré-requisito: [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e aberto. Não é preciso instalar Python nem MySQL.
 
-```bash
-cp backend/.env.example backend/.env     # preencha as chaves (JWT, Gmail, Azure, Gemini)
-docker compose up -d --build
-```
+1. Na pasta `backend/`, copie `.env.example` para `.env` e preencha as chaves: `JWT_SECRET` (obrigatória), Gmail, Azure e Gemini. Para gerar um `JWT_SECRET`:
+   ```bash
+   python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+2. Na raiz do projeto:
+   ```bash
+   docker compose up -d --build
+   ```
+3. Acesse `http://localhost:5000`. A resposta deve ser "Conexão com o banco de dados estabelecida com sucesso!".
 
-A API fica em `http://localhost:5000`, e o MySQL em `127.0.0.1:3307`. As tabelas são criadas automaticamente na primeira vez.
+| Comando | O que faz |
+|---|---|
+| `docker compose up -d` | Liga a API, o scheduler e o banco |
+| `docker compose down` | Desliga tudo (os dados do banco são mantidos) |
+| `docker compose logs -f api` | Mostra o log da API |
+| `docker compose up -d --build` | Liga reconstruindo a API e o scheduler (depois de mudar o código ou o `requirements.txt`) |
+| `docker compose down -v` | Desliga e **apaga o banco**, para recriar do zero a partir de `database/` |
+
+**Banco de dados local:**
+- Os arquivos `.sql` de `database/` só rodam **na primeira vez** que o banco é criado. Depois de alterar a estrutura, rode `docker compose down -v` e suba de novo (os dados de teste são apagados).
+- Para abrir o banco num cliente como o MySQL Workbench, use host `127.0.0.1`, porta `3307`, usuário `medtrack` e senha `medtrack`. Essas credenciais são só do ambiente local de desenvolvimento.
+- Para rodar a API pelo Python (`python app.py`, fora do Docker) usando esse banco:
+  - coloque no `backend/.env`: `DB_HOST=127.0.0.1`, `DB_PORT=3307`, `DB_USER=medtrack` e `DB_PASSWORD=medtrack`;
+  - antes, pare o container da API com `docker compose stop api`, porque os dois usam a porta 5000.
+
+**Tratamentos contínuos:** um tratamento sem `duracao_dias` (campo `null` ou omitido) não tem data de fim. O backend mantém uma janela de 30 dias de doses futuras, e o serviço `scheduler` a repõe a cada seis horas. Ao pausar ou cancelar o tratamento, não são geradas novas doses.
 
 ### App
 Pré-requisito: Flutter 3.47 ou mais novo.
